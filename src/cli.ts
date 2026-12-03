@@ -33,8 +33,9 @@ const argv = yargs
 
 markdown(argv.url as string, {
   headers: (argv.header as string[]).reduce((acc, header)=> {
-    const [k, v] = header.split('=')
-    acc[k] = v
+    const separator = header.indexOf('=')
+    if (separator < 1) throw new Error('Expected --header name=value')
+    acc[header.slice(0, separator)] = header.slice(separator + 1)
     return acc
   }, {} as Record<string, string>)
 }).then(content => {
